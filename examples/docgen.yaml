@@ -1,0 +1,16 @@
+# docgen settings for this folder: rename the properties and rules to match your notes; words and grammar live in
+# the dictionary (JSON). Paths are relative to this folder.
+lang: en
+document_type: document
+document_templates: templates/documents
+document_dictionary: en            # a bundled dictionary (en, ru) by its code, or a path to your own JSON
+currency: USD
+document_properties: [type, template, number, date, amount, total, currency, subject, due_date, tax_note, basis, seller, client, executor, contract, deal, name, address, tax_id, bank, account, bank_code, full_name, inn, kpp, vat_rate]
+document_links: [seller, client, executor, contract, deal]
+document_inherit: [seller, client, executor, subject, amount, currency]
+document_keys: [type = type, template = template, number = number, date = date, amount = amount, total = total, currency = currency, contract = contract, deal = deal, fio = full_name, inn = inn, kpp = kpp, vat_rate = vat_rate]
+document_numbering: [* = year | {n}]
+document_lines_folder: lines
+document_line_keys: [deal = deal, product = product, qty = qty, unit = unit, price = price, sum = sum, vat_rate = vat_rate, currency = currency]
+document_line_filter: [side = sale]
+# browser: /path/to/browser   # if Chrome, Chromium, Edge, Brave or Yandex Browser is not found by itself

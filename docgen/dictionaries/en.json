@@ -1,0 +1,56 @@
+{
+  "date": {
+    "months": ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
+    "year_mark": "",
+    "numeric": "%Y-%m-%d",
+    "words": "{day} {month} {year}{year_mark}"
+  },
+  "plural": {
+    "default": 1,
+    "cases": [
+      {"form": 0, "values": [1]}
+    ]
+  },
+  "numbers": {
+    "zero": "zero",
+    "units": {
+      "m": ["", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"]
+    },
+    "teens": ["ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen"],
+    "tens": ["", "", "twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety"],
+    "hundreds": ["", "one hundred", "two hundred", "three hundred", "four hundred", "five hundred", "six hundred", "seven hundred", "eight hundred", "nine hundred"],
+    "scales": [
+      {"gender": "m"},
+      {"gender": "m", "forms": ["thousand", "thousand", "thousand"]},
+      {"gender": "m", "forms": ["million", "million", "million"]},
+      {"gender": "m", "forms": ["billion", "billion", "billion"]}
+    ]
+  },
+  "currencies": {
+    "USD": {"major": ["dollar", "dollars", "dollars"], "minor": ["cent", "cents", "cents"], "sign": "$"},
+    "EUR": {"major": ["euro", "euros", "euros"], "minor": ["cent", "cents", "cents"], "sign": "€"},
+    "GBP": {"major": ["pound", "pounds", "pounds"], "minor": ["penny", "pence", "pence"], "sign": "£"}
+  },
+  "currency_aliases": {"$": "USD", "€": "EUR", "£": "GBP"},
+  "money": {"text": "{amount} ({words}) {major} {fraction} {minor}"},
+  "person": {"short": "{last} {first}. {middle}."},
+  "party": {"inn": "Tax ID {inn}", "kpp": ", branch {kpp}"},
+  "basis": {
+    "contract": "Contract {number} dated {date}",
+    "parent": "Appendix {number} dated {date} to Contract {parent_number} dated {parent_date}"
+  },
+  "body": {"computed_block": ""},
+  "output": {"blank_suffix": " (with blanks)"},
+  "sources": {
+    "inn_kpp": "inn",
+    "fio_short": "full_name",
+    "basis": "contract and its number and date",
+    "amount_fmt": "amount",
+    "amount_words": "amount",
+    "amount_text": "amount",
+    "currency_code": "amount and currency",
+    "currency_sign": "amount and currency",
+    "currency_name": "amount and currency",
+    "lines": "the deal lines"
+  }
+}

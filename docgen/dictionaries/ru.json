@@ -1,0 +1,83 @@
+{
+  "date": {
+    "months": ["января", "февраля", "марта", "апреля", "мая", "июня", "июля", "августа", "сентября", "октября", "ноября", "декабря"],
+    "year_mark": "г.",
+    "numeric": "%d.%m.%Y",
+    "words": "{day} {month} {year} {year_mark}"
+  },
+  "plural": {
+    "default": 2,
+    "cases": [
+      {"form": 2, "mod": 100, "from": 11, "to": 19},
+      {"form": 0, "mod": 10, "values": [1]},
+      {"form": 1, "mod": 10, "from": 2, "to": 4}
+    ]
+  },
+  "numbers": {
+    "zero": "ноль",
+    "units": {
+      "m": ["", "один", "два", "три", "четыре", "пять", "шесть", "семь", "восемь", "девять"],
+      "f": ["", "одна", "две", "три", "четыре", "пять", "шесть", "семь", "восемь", "девять"]
+    },
+    "teens": ["десять", "одиннадцать", "двенадцать", "тринадцать", "четырнадцать", "пятнадцать", "шестнадцать", "семнадцать", "восемнадцать", "девятнадцать"],
+    "tens": ["", "", "двадцать", "тридцать", "сорок", "пятьдесят", "шестьдесят", "семьдесят", "восемьдесят", "девяносто"],
+    "hundreds": ["", "сто", "двести", "триста", "четыреста", "пятьсот", "шестьсот", "семьсот", "восемьсот", "девятьсот"],
+    "scales": [
+      {"gender": "m"},
+      {"gender": "f", "forms": ["тысяча", "тысячи", "тысяч"]},
+      {"gender": "m", "forms": ["миллион", "миллиона", "миллионов"]},
+      {"gender": "m", "forms": ["миллиард", "миллиарда", "миллиардов"]}
+    ]
+  },
+  "currencies": {
+    "RUB": {"major": ["рубль", "рубля", "рублей"], "minor": ["копейка", "копейки", "копеек"], "sign": "₽"},
+    "USD": {"major": ["доллар США", "доллара США", "долларов США"], "minor": ["цент", "цента", "центов"], "sign": "$"},
+    "EUR": {"major": ["евро", "евро", "евро"], "minor": ["цент", "цента", "центов"], "sign": "€"},
+    "CNY": {"major": ["юань", "юаня", "юаней"], "minor": ["фэнь", "фэня", "фэней"], "sign": "¥"}
+  },
+  "currency_aliases": {
+    "РУБ": "RUB",
+    "РУБЛЬ": "RUB",
+    "₽": "RUB",
+    "RUR": "RUB",
+    "$": "USD",
+    "ДОЛЛАР": "USD",
+    "€": "EUR",
+    "ЕВРО": "EUR",
+    "¥": "CNY",
+    "RMB": "CNY",
+    "ЮАНЬ": "CNY"
+  },
+  "money": {
+    "text": "{amount} ({words}) {major} {fraction} {minor}"
+  },
+  "person": {
+    "short": "{last} {first}. {middle}."
+  },
+  "party": {
+    "inn": "ИНН {inn}",
+    "kpp": ", КПП {kpp}"
+  },
+  "basis": {
+    "contract": "Договор № {number} от {date}",
+    "parent": "Приложение № {number} от {date} к Договору № {parent_number} от {parent_date}"
+  },
+  "body": {
+    "computed_block": "%%вычислено.*?%%/вычислено%%"
+  },
+  "output": {
+    "blank_suffix": " (с пропусками)"
+  },
+  "sources": {
+    "inn_kpp": "inn",
+    "fio_short": "fio",
+    "basis": "contract (number and date of the contract and the appendix)",
+    "amount_fmt": "amount",
+    "amount_words": "amount",
+    "amount_text": "amount",
+    "currency_code": "amount (and currency, if not roubles)",
+    "currency_sign": "amount (and currency, if not roubles)",
+    "currency_name": "amount (and currency, if not roubles)",
+    "lines": "the deal's sale lines (product, quantity, sum)"
+  }
+}
