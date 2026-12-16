@@ -114,6 +114,13 @@ ok(code == 0 and (tmp / 'c.pdf').read_bytes().startswith(b'%PDF') and out.strip(
    f'PDF through the browser; the suffix is added ({err.strip()[-200:]})')
 ok(src.exists() and '<html lang="de">' in src.read_text(encoding='utf-8'), '--lang reaches the page')
 
+noisy = fakebin.browser(tmp / 'noisy-browser', '.src.html', exit=1)
+code, out, err = run(tpl, '--fields', tmp / 'f.json', '--out', tmp / 'd.pdf', '--browser', noisy)
+ok(code == 0 and (tmp / 'd.pdf').is_file(), f'a whole PDF counts though the browser exits non-zero ({err.strip()[-200:]})')
+cut = fakebin.browser(tmp / 'cut-browser', '.src.html', pdf=b'%PDF-1.4 cut', exit=1)
+code, out, err = run(tpl, '--fields', tmp / 'f.json', '--out', tmp / 'e.pdf', '--browser', cut)
+ok(code == 1 and 'did not print' in err, 'a PDF cut short is an error')
+
 if '--real-browser' in sys.argv:
     code, out, err = run(tpl, '--fields', tmp / 'f.json', '--out', tmp / 'real.pdf')
     ok(code == 0 and (tmp / 'real.pdf').read_bytes()[:4] == b'%PDF', f'real browser prints ({err.strip()[-200:]})')

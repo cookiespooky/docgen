@@ -246,15 +246,29 @@ def browser(choice=None):
                       hint='install Chrome or Chromium, pass --browser <path>, or write --html instead')
 
 
+def whole_pdf(path):
+    """A finished PDF: the header at the start and the end-of-file mark near the end."""
+    try:
+        data = Path(path).read_bytes()
+    except OSError:
+        return False
+    return data.startswith(b'%PDF') and b'%%EOF' in data[-1024:]
+
+
 def print_pdf(doc_html, out, choice=None):
     exe = browser(choice)
+    before = Path(out).stat().st_mtime_ns if Path(out).is_file() else None   # an old file must not pass for this print
     with tempfile.TemporaryDirectory() as tmp:
         src = Path(tmp) / 'doc.html'
         src.write_text(doc_html, encoding='utf-8', newline='\n')
-        r = subprocess.run([exe, '--headless=new', '--disable-gpu', '--no-pdf-header-footer',
+        # A profile of its own: the first run of a browser with an empty home folder sets one up and may exit
+        # non-zero on teardown after the PDF is written.
+        r = subprocess.run([exe, '--headless=new', '--disable-gpu', '--no-first-run', '--no-default-browser-check',
+                            f'--user-data-dir={Path(tmp) / "profile"}', '--no-pdf-header-footer',
                             '--print-to-pdf-no-header', f'--print-to-pdf={out}', src.as_uri()],
                            capture_output=True, text=True, timeout=60, encoding='utf-8')
-    if r.returncode or not Path(out).is_file():
+    # The file is the evidence: a whole PDF counts even when the browser's exit code complains about its teardown.
+    if not whole_pdf(out) or (before is not None and Path(out).stat().st_mtime_ns == before):
         raise RenderError('the browser did not print the PDF: ' + (r.stderr or '').strip()[-400:])
 
 

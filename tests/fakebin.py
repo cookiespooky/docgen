@@ -58,10 +58,12 @@ for a in sys.argv[1:]:
     elif a.endswith('.html'):
         src = a
 shutil.copyfile(src, out + SUFFIX)
-open(out, 'wb').write(b'%PDF-fake')
+open(out, 'wb').write(PDF)
+sys.exit(EXIT)
 '''
 
 
-def browser(path, suffix):
-    """The fake browser; the printed page is kept as `<pdf><suffix>`."""
-    return write(path, f'SUFFIX = {suffix!r}\n' + textwrap.dedent(BROWSER))
+def browser(path, suffix, pdf=b'%PDF-fake\n%%EOF\n', exit=0):
+    """The fake browser; the printed page is kept as `<pdf><suffix>`. `pdf` is what it writes and `exit` its exit
+    code: a real browser may exit non-zero after a whole PDF, or write a cut one."""
+    return write(path, f'SUFFIX = {suffix!r}\nPDF = {pdf!r}\nEXIT = {exit!r}\n' + textwrap.dedent(BROWSER))
